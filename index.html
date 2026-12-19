@@ -7,6 +7,11 @@
 <meta name="description" content="RulMiner: a fast Pearl (PRL) GPU miner for NVIDIA RTX 50-series. Windows Lite and HiveOS. Ready for Pearl's FP8 fork. 0.5% dev fee.">
 <meta property="og:title" content="RulMiner - Pearl (PRL) miner for NVIDIA RTX 50">
 <meta property="og:description" content="Windows Lite + HiveOS. Ready for Pearl's FP8 fork. 0.5% dev fee.">
+<meta property="og:image" content="https://rulminer.com/og.png">
+<meta property="og:url" content="https://rulminer.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root { --red: #e10600; --red2: #ff2a1f; --bg: #0a0a0a; --card: #141414; --line: #2a2a2a; --text: #f2f2f2; --dim: #a8a8a8; }
   * { box-sizing: border-box; }
@@ -15,10 +20,12 @@
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
   header { border-bottom: 3px solid var(--red); background: linear-gradient(180deg, #1a0000 0%, var(--bg) 100%); }
   nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
-  .logo { font-weight: 900; font-size: 24px; letter-spacing: 1px; color: var(--text); text-decoration: none; }
+  .logo { display: inline-flex; align-items: center; gap: 12px; font-weight: 900; font-size: 24px; letter-spacing: 1px; color: var(--text); text-decoration: none; }
   .logo span { color: var(--red); }
   nav .links a { color: var(--text); text-decoration: none; margin-left: 20px; font-weight: 600; }
   nav .links a:hover { color: var(--red2); }
+  nav .links { white-space: nowrap; }
+  @media (max-width: 640px) { nav { flex-direction: column; gap: 12px; } nav .links a { margin: 0 8px; font-size: 15px; } }
   .hero { padding: 56px 0 64px; }
   .hero h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; font-weight: 900; }
   .hero h1 em { font-style: normal; color: var(--red); }
@@ -49,7 +56,7 @@
 <header>
   <div class="wrap">
     <nav>
-      <a class="logo" href="#">RUL<span>MINER</span></a>
+      <a class="logo" href="#"><img src="logo-192.png" width="96" height="96" alt="" style="border-radius:50%"><b>RUL<span>MINER</span></b></a>
       <div class="links">
         <a href="#features">Features</a>
         <a href="#speed">Speed</a>
