@@ -68,10 +68,11 @@
     <div class="hero">
       <div class="badge">New: version 3.6.0, less power on the RTX 5070 Ti</div>
       <h1>The <em>Pearl (PRL)</em> miner<br>built for NVIDIA RTX 50</h1>
-      <p>More Pearl for less power on the RTX 5070 Ti: from 212.5 TH/s at 242 W to <b style="color:var(--text)">213.1 TH/s at 232 W</b>, at the same clocks. Put in your wallet, set your clocks and go. 0.5% dev fee.</p>
+      <p>Pearl (PRL) is a coin you can mine with a graphics card. RulMiner mines it on NVIDIA RTX 50 cards only. On our RTX 5070 Ti, 3.6.0 made <b style="color:var(--text)">213.1 TH/s at 232 W</b> with power save on. 3.5.0 made 212.5 TH/s at 242 W at the same clocks. 0.5% dev fee.</p>
       <a class="btn" href="https://github.com/RulMinerdev/RulMiner/releases/download/v3.6.0/RulMiner-Lite-3.6.0.zip">Download 3.6.0 for Windows</a>
-      <a class="btn ghost" href="#start">HiveOS setup</a>
+      <a class="btn ghost" href="#hiveos">HiveOS setup</a>
       <a class="btn ghost" href="https://bitcointalk.org/index.php?topic=5601671.0">BitcoinTalk thread</a>
+      <div class="warn" style="max-width:680px;margin-top:14px;font-size:16px"><b>Save your work before the first start.</b> On the RTX 5070, 5070 Ti, 5080 and 5090, an experimental power save is on by default. We have only tried it on one RTX 5070 Ti. A card that can't hold it can crash or freeze the PC. To turn it off before you start, edit <code>RulMiner-Lite.bat</code> and set <code>set "POWERSAVE="</code>.</div>
     </div>
   </div>
 </header>
@@ -80,11 +81,11 @@
   <section id="features">
     <h2>Why RulMiner</h2>
     <div class="grid">
-      <div class="card"><h3>Less power, a little faster</h3><p>Our RTX 5070 Ti went from 242 W to 232 W and from 212.5 to 213.1 TH/s, at the same clocks.</p></div>
+      <div class="card"><h3>Less power, a little faster</h3><p>Our RTX 5070 Ti went from 242 W to 232 W and from 212.5 to 213.1 TH/s, at the same clocks, with power save on.</p></div>
       <div class="card"><h3>Your clocks, your way</h3><p>One line per card for offset, core lock, memory, fan and power. Leave it empty and Lite leaves your clocks alone. Automatic tuning is there if you want it.</p></div>
       <div class="card"><h3>Power save built in</h3><p>On by default on the RTX 5070 and up, at any clocks. One line turns it off. Experimental: please read the note below.</p></div>
       <div class="card"><h3>Fewer lost shares</h3><p>Every share goes out the moment it is found, so fewer are lost when a new block arrives.</p></div>
-      <div class="card"><h3>Safe and signed</h3><p>Heat pause that resumes on its own, backup pools, and every release signed with the same key (.sig file next to each download).</p></div>
+      <div class="card"><h3>Heat pause and backup pools</h3><p>A card that reaches 80 &deg;C pauses, then mines again once it is 10 &deg;C cooler. If your pool goes down, RulMiner moves to the backup pools you set. The 3.6.0 and 3.5.0 downloads each come with a .sig signature file.</p></div>
       <div class="card"><h3>0.5% dev fee</h3><p>1 minute of mining for the dev after every 3 h 19 min. Shown on screen, nothing hidden.</p></div>
     </div>
   </section>
@@ -94,7 +95,7 @@
     <table>
       <tr><th>Card</th><th>Speed</th><th>Card power</th></tr>
       <tr><td>RTX 5070 Ti, 3.5.0</td><td>212.5 TH/s</td><td>242 W</td></tr>
-      <tr><td><b>RTX 5070 Ti, 3.6.0</b></td><td><span class="stat">213.1</span> TH/s</td><td><span class="stat">232</span> W</td></tr>
+      <tr><td><b>RTX 5070 Ti, 3.6.0</b> (power save on)</td><td><span class="stat">213.1</span> TH/s</td><td><span class="stat">232</span> W</td></tr>
       <tr><td>RTX 5060 Ti, 3.6.0</td><td><span class="stat">~115</span> TH/s</td><td>129-156 W</td></tr>
       <tr><td>RTX 5060, 3.6.0</td><td><span class="stat">95.3</span> TH/s</td><td>131 W</td></tr>
       <tr><td>Rig with 5x RTX 5060 Ti, 3.6.0</td><td><span class="stat">573.3</span> TH/s</td><td>677 W</td></tr>
@@ -109,15 +110,18 @@
         <h3>Windows (Lite)</h3>
         <ol>
           <li><a href="https://github.com/RulMinerdev/RulMiner/releases/download/v3.6.0/RulMiner-Lite-3.6.0.zip">Download RulMiner-Lite-3.6.0.zip</a> and unzip it.</li>
-          <li>Right-click <code>RulMiner-Lite.bat</code>, choose Edit, and put in your wallet and worker name. Add a TUNE line per card if you want Lite to set your clocks.</li>
-          <li>Double-click it to start mining.</li>
+          <li>Right-click <code>RulMiner-Lite.bat</code>, choose Edit, and fill in WALLET (your <code>prl1...</code> address), WORKER (any name for this PC) and POOL (Kryptex is already set; HeroMiners and LuckyPool are in the file too).</li>
+          <li>For the first run, leave the TUNE lines empty. Your card runs at its normal clocks and will be slower than our numbers. Add a TUNE line per card later if you want Lite to set your clocks.</li>
+          <li>Save, then double-click the file. Windows asks for administrator if you set a TUNE line or have an RTX 5070, 5070 Ti, 5080 or 5090. Close the window to stop mining.</li>
         </ol>
+        <p class="note"><b>Windows may warn you about this file.</b> RulMiner has no paid Windows certificate yet, and Microsoft Defender has flagged some versions. To check that you have the real file, open PowerShell in the download folder before you unzip it and run <code>Get-FileHash .\RulMiner-Lite-3.6.0.zip</code>. It should show:<br><code style="word-break:break-all">3C343B9F718AF187540AA271C6BD30628CF2B42503BD4CC2B305238C6A59F8C9</code><br>If it doesn't match, don't run it.</p>
       </div>
-      <div class="card">
+      <div class="card" id="hiveos">
         <h3>HiveOS (version 3.5.0)</h3>
         <ol>
           <li>Driver 570+ with the open kernel modules, RTX 50 cards.</li>
-          <li>Flight sheet: Coin PRL, Miner = Custom, name <code>rulminer</code>, hash <code>pearlhash</code>, install URL:<br><code style="word-break:break-all">https://github.com/RulMinerdev/RulMiner/releases/download/v3.5.0/rulminer-3.5.0.tar.gz</code></li>
+          <li>Flight sheet: Coin PRL, Miner = Custom, name <code>rulminer</code>, hash <code>pearlhash</code>, wallet and worker template <code>%WAL%</code>, your pool's address as Pool URL, install URL:<br><code style="word-break:break-all">https://github.com/RulMinerdev/RulMiner/releases/download/v3.5.0/rulminer-3.5.0.tar.gz</code></li>
+          <li>Before the first start, set your clocks and fans in HiveOS's OC profile. RulMiner does not change them on Linux.</li>
           <li>Full steps are on the <a href="https://github.com/RulMinerdev/RulMiner/releases/tag/v3.5.0">3.5.0 release page</a>.</li>
         </ol>
       </div>
