@@ -25,7 +25,7 @@
   nav .links a { color: var(--text); text-decoration: none; margin-left: 20px; font-weight: 600; }
   nav .links a:hover { color: var(--red2); }
   nav .links { white-space: nowrap; }
-  @media (max-width: 640px) { nav { flex-direction: column; gap: 12px; } nav .links a { margin: 0 8px; font-size: 15px; } }
+  @media (max-width: 640px) { nav { flex-direction: column; gap: 12px; } nav .links { white-space: normal; text-align: center; line-height: 1.9; } nav .links a { margin: 0 8px; font-size: 15px; white-space: nowrap; } }
   .hero { padding: 56px 0 64px; }
   .hero h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; font-weight: 900; }
   .hero h1 em { font-style: normal; color: var(--red); }
@@ -62,6 +62,7 @@
         <a href="#speed">Speed</a>
         <a href="#start">Get started</a>
         <a href="https://github.com/RulMinerdev/RulMiner/releases/latest">Download</a>
+        <a href="https://discord.gg/bYCbn25QGA">Join Discord</a>
       </div>
     </nav>
     <div class="hero">
