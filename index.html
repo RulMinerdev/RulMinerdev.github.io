@@ -82,7 +82,7 @@
     <div class="grid">
       <div class="card"><h3>Less power, a little faster</h3><p>Our RTX 5070 Ti went from 242 W to 232 W and from 212.5 to 213.1 TH/s, at the same clocks.</p></div>
       <div class="card"><h3>Your clocks, your way</h3><p>One line per card for offset, core lock, memory, fan and power. Leave it empty and Lite leaves your clocks alone. Automatic tuning is there if you want it.</p></div>
-      <div class="card"><h3>Power save on the 5070 and up</h3><p>The RTX 5070, 5070 Ti, 5080 and 5090 run a second voltage 15 mV lower by default, at any clocks. Experimental: please read the note below.</p></div>
+      <div class="card"><h3>Power save built in</h3><p>On by default on the RTX 5070 and up, at any clocks. One line turns it off. Experimental: please read the note below.</p></div>
       <div class="card"><h3>Fewer lost shares</h3><p>Every share goes out the moment it is found, so fewer are lost when a new block arrives.</p></div>
       <div class="card"><h3>Safe and signed</h3><p>Heat pause that resumes on its own, backup pools, and every release signed with the same key (.sig file next to each download).</p></div>
       <div class="card"><h3>0.5% dev fee</h3><p>1 minute of mining for the dev after every 3 h 19 min. Shown on screen, nothing hidden.</p></div>
@@ -122,7 +122,7 @@
         </ol>
       </div>
     </div>
-    <p class="warn"><b>Please read:</b> on Windows, the RTX 5070, 5070 Ti, 5080 and 5090 run a second voltage 15 mV lower by default. It is experimental and we have only tried it on one RTX 5070 Ti. A card without the headroom can crash or freeze the PC, so save your work first. To turn it off, set <code>set "POWERSAVE="</code> in the same file. A TUNE line is an overclock and can freeze a PC too.</p>
+    <p class="warn"><b>Please read:</b> on Windows, power save is on by default for the RTX 5070, 5070 Ti, 5080 and 5090. It is experimental and we have only tried it on one RTX 5070 Ti. A card that can't hold it can crash or freeze the PC, so save your work first. To turn it off, set <code>set "POWERSAVE="</code> in the same file. A TUNE line is an overclock and can freeze a PC too.</p>
     <p class="warn">Pearl's FP8 fork: RulMiner is built to switch by itself at your pool's first FP8 job. The pools have not published the FP8 format yet, so this has not been tested on a real FP8 pool. Set your fans before the fork: FP8 runs cards at their power limit.</p>
   </section>
 </main>
