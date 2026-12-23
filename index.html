@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RulMiner - Pearl (PRL) miner for NVIDIA RTX 50</title>
-<meta name="description" content="RulMiner: a fast Pearl (PRL) GPU miner for NVIDIA RTX 50-series. Windows Lite and HiveOS. Ready for Pearl's FP8 fork. 0.5% dev fee.">
+<meta name="description" content="RulMiner: a fast Pearl (PRL) GPU miner for NVIDIA RTX 50-series. RTX 5070 Ti: 213.1 TH/s at 232 W. Windows Lite and HiveOS. 0.5% dev fee.">
 <meta property="og:title" content="RulMiner - Pearl (PRL) miner for NVIDIA RTX 50">
-<meta property="og:description" content="Windows Lite + HiveOS. Ready for Pearl's FP8 fork. 0.5% dev fee.">
+<meta property="og:description" content="RTX 5070 Ti: 213.1 TH/s at 232 W. Windows Lite + HiveOS. 0.5% dev fee.">
 <meta property="og:image" content="https://rulminer.com/og.png">
 <meta property="og:url" content="https://rulminer.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -65,10 +65,10 @@
       </div>
     </nav>
     <div class="hero">
-      <div class="badge">New: version 3.5.0, ready for Pearl's FP8 fork</div>
+      <div class="badge">New: version 3.6.0, less power on the RTX 5070 Ti</div>
       <h1>The <em>Pearl (PRL)</em> miner<br>built for NVIDIA RTX 50</h1>
-      <p>Windows Lite and HiveOS. Built-in card tuning, signed releases and a small 0.5% dev fee. When the pool switches to FP8, RulMiner switches by itself.</p>
-      <a class="btn" href="https://github.com/RulMinerdev/RulMiner/releases/download/v3.5.0/RulMiner-Lite-3.5.0.zip">Download for Windows</a>
+      <p>More Pearl for less power on the RTX 5070 Ti: from 212.5 TH/s at 242 W to <b style="color:var(--text)">213.1 TH/s at 232 W</b>, at the same clocks. Put in your wallet, set your clocks and go. 0.5% dev fee.</p>
+      <a class="btn" href="https://github.com/RulMinerdev/RulMiner/releases/download/v3.6.0/RulMiner-Lite-3.6.0.zip">Download 3.6.0 for Windows</a>
       <a class="btn ghost" href="#start">HiveOS setup</a>
       <a class="btn ghost" href="https://bitcointalk.org/index.php?topic=5601671.0">BitcoinTalk thread</a>
     </div>
@@ -79,11 +79,11 @@
   <section id="features">
     <h2>Why RulMiner</h2>
     <div class="grid">
-      <div class="card"><h3>Ready for the FP8 fork</h3><p>At the pool's first FP8 job it moves from INT8 to FP8 in the same process: same pool, wallet and cards. Each card runs a short FP8 self-test first.</p></div>
-      <div class="card"><h3>Windows Lite</h3><p>One folder, one .bat file. Set your wallet and go. Color console, per-card tune lines, cards back to stock when you close it.</p></div>
-      <div class="card"><h3>HiveOS</h3><p>Custom miner for HiveOS with a normal flight sheet. Stats show in the Hive dashboard.</p></div>
-      <div class="card"><h3>Card tuning built in</h3><p>Core lock, offset, memory, fan and power per card. An optional efficiency tune finds a lower-power core lock while it mines.</p></div>
-      <div class="card"><h3>Safe to run</h3><p>Heat pause that resumes on its own, backup pools, and every release signed with the same key (.sig file next to each download).</p></div>
+      <div class="card"><h3>Less power, a little faster</h3><p>Our RTX 5070 Ti went from 242 W to 232 W and from 212.5 to 213.1 TH/s, at the same clocks.</p></div>
+      <div class="card"><h3>Your clocks, your way</h3><p>One line per card for offset, core lock, memory, fan and power. Leave it empty and Lite leaves your clocks alone. Automatic tuning is there if you want it.</p></div>
+      <div class="card"><h3>Power save on the 5070 and up</h3><p>The RTX 5070, 5070 Ti, 5080 and 5090 run a second voltage 15 mV lower by default, at any clocks. Experimental: please read the note below.</p></div>
+      <div class="card"><h3>Fewer lost shares</h3><p>Every share goes out the moment it is found, so fewer are lost when a new block arrives.</p></div>
+      <div class="card"><h3>Safe and signed</h3><p>Heat pause that resumes on its own, backup pools, and every release signed with the same key (.sig file next to each download).</p></div>
       <div class="card"><h3>0.5% dev fee</h3><p>1 minute of mining for the dev after every 3 h 19 min. Shown on screen, nothing hidden.</p></div>
     </div>
   </section>
@@ -91,11 +91,14 @@
   <section id="speed">
     <h2>Our own test numbers</h2>
     <table>
-      <tr><th>Rig</th><th>System</th><th>Speed (INT8)</th></tr>
-      <tr><td>5x RTX 5060 Ti</td><td>HiveOS, RulMiner 3.5.0</td><td><span class="stat">567-570</span> TH/s</td></tr>
-      <tr><td>RTX 5060 Ti + 5060 + 5070 Ti</td><td>Windows, Lite 3.5.0</td><td><span class="stat">408.5</span> TH/s</td></tr>
+      <tr><th>Card</th><th>Speed</th><th>Card power</th></tr>
+      <tr><td>RTX 5070 Ti, 3.5.0</td><td>212.5 TH/s</td><td>242 W</td></tr>
+      <tr><td><b>RTX 5070 Ti, 3.6.0</b></td><td><span class="stat">213.1</span> TH/s</td><td><span class="stat">232</span> W</td></tr>
+      <tr><td>RTX 5060 Ti, 3.6.0</td><td><span class="stat">~115</span> TH/s</td><td>129-156 W</td></tr>
+      <tr><td>RTX 5060, 3.6.0</td><td><span class="stat">95.3</span> TH/s</td><td>131 W</td></tr>
+      <tr><td>Rig with 5x RTX 5060 Ti, 3.6.0</td><td><span class="stat">573.3</span> TH/s</td><td>677 W</td></tr>
     </table>
-    <p class="note">Measured on our own two PCs on HeroMiners, 0 rejected shares. Your speed depends on your cards, clocks and cooling.</p>
+    <p class="note">INT8 Pearl on our own two Windows PCs, on HeroMiners, tuned clocks. Speed and power as the miner and the cards report them. Yours depends on the card, the clocks and the cooling. <a href="https://github.com/RulMinerdev/RulMiner/blob/main/BENCHMARKS.md">Settings and more numbers</a></p>
   </section>
 
   <section id="start">
@@ -104,21 +107,22 @@
       <div class="card">
         <h3>Windows (Lite)</h3>
         <ol>
-          <li><a href="https://github.com/RulMinerdev/RulMiner/releases/download/v3.5.0/RulMiner-Lite-3.5.0.zip">Download RulMiner-Lite-3.5.0.zip</a> and unzip it.</li>
-          <li>Open <code>RulMiner-Lite.bat</code> in Notepad, put in your wallet and worker name.</li>
+          <li><a href="https://github.com/RulMinerdev/RulMiner/releases/download/v3.6.0/RulMiner-Lite-3.6.0.zip">Download RulMiner-Lite-3.6.0.zip</a> and unzip it.</li>
+          <li>Right-click <code>RulMiner-Lite.bat</code>, choose Edit, and put in your wallet and worker name. Add a TUNE line per card if you want Lite to set your clocks.</li>
           <li>Double-click it to start mining.</li>
         </ol>
       </div>
       <div class="card">
-        <h3>HiveOS</h3>
+        <h3>HiveOS (version 3.5.0)</h3>
         <ol>
           <li>Driver 570+ with the open kernel modules, RTX 50 cards.</li>
           <li>Flight sheet: Coin PRL, Miner = Custom, name <code>rulminer</code>, hash <code>pearlhash</code>, install URL:<br><code style="word-break:break-all">https://github.com/RulMinerdev/RulMiner/releases/download/v3.5.0/rulminer-3.5.0.tar.gz</code></li>
-          <li>Full steps in README-HIVEOS.txt inside the download.</li>
+          <li>Full steps are on the <a href="https://github.com/RulMinerdev/RulMiner/releases/tag/v3.5.0">3.5.0 release page</a>.</li>
         </ol>
       </div>
     </div>
-    <p class="warn">Heads up: Pearl and the pools have not published the FP8 pool format yet, so 3.5.0 has not been tested on a real FP8 pool. Set your fans before the fork: FP8 runs cards at their power limit.</p>
+    <p class="warn"><b>Please read:</b> on Windows, the RTX 5070, 5070 Ti, 5080 and 5090 run a second voltage 15 mV lower by default. It is experimental and we have only tried it on one RTX 5070 Ti. A card without the headroom can crash or freeze the PC, so save your work first. To turn it off, set <code>set "POWERSAVE="</code> in the same file. A TUNE line is an overclock and can freeze a PC too.</p>
+    <p class="warn">Pearl's FP8 fork: RulMiner is built to switch by itself at your pool's first FP8 job. The pools have not published the FP8 format yet, so this has not been tested on a real FP8 pool. Set your fans before the fork: FP8 runs cards at their power limit.</p>
   </section>
 </main>
 
